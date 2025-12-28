@@ -1,0 +1,16 @@
+import {loadStockHistory} from './loadStockHistory.js'
+
+export const createRefreshStockPricesTask = symbol => ({
+    frequency: 300000,
+    handler: async(app)=>{
+        try{
+            console.log('Refreshing stock history data...');
+            const updatedHistory = await loadStockHistory(symbol);
+            app.locals.stockHistory = await updatedHistory;
+        }catch(e){
+            console.log('Unable to refresh stock history data:')
+            console.log(e)
+        }
+
+    }
+})
